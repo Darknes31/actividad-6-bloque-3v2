@@ -1,0 +1,155 @@
+/* SELECTORES UTILIZADOS (Más de 8): 
+   1. element (body, header, nav, footer, p, h1, h2, h3, a)
+   2. #id (#slogan)
+   3. .class (.contenedor-principal, .articulo-flex)
+   4. Descendente (footer p)
+   5. Adyacente (+) (h3 + p)
+   6. Atributo (a[target])
+   7. Pseudoclase Estructural (:first-child)
+   8. Pseudoclase Estructural (:nth-child)
+*/
+
+/* Selector 1: Elemento HTML 'body' */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f5;
+}
+
+/* Selector 1: Elemento HTML 'header' */
+header {
+    background-color: #1a237e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Selector 2: Selector de ID */
+#slogan {
+    font-style: italic;
+    color: #bbdefb;
+    margin-top: 5px;
+}
+
+/* Selector 1: Elemento HTML 'nav' */
+nav {
+    background-color: #3f51b5;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; /* Flexbox para la navegación */
+    justify-content: center;
+}
+
+nav li a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+}
+
+/* Selector 6: Selector de Atributo */
+a[target="_blank"] {
+    background-color: #ff9800;
+    font-weight: bold;
+}
+
+/* Selector 3: Selector de Clase para el contenedor principal (Flexbox en Desktop) */
+.contenedor-principal {
+    display: flex; /* Habilitar Flexbox */
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+/* Estilos de la sección principal y aside (cuadrícula flexible) */
+#productos {
+    flex: 3; /* Ocupa 3 partes del espacio */
+    padding-right: 20px;
+}
+
+aside {
+    flex: 1; /* Ocupa 1 parte del espacio */
+    background-color: #e8eaf6;
+    padding: 15px;
+    border-radius: 5px;
+    margin-left: 20px;
+}
+
+/* Selector 5: Selector Adyacente (Texto con margen después de un h3) */
+aside h3 + p {
+    margin-top: 5px;
+    font-size: 0.9em;
+}
+
+/* Contenedor de artículos (Cuadrícula Flexible interna) */
+#productos {
+    display: flex;
+    flex-wrap: wrap; /* Permitir que los artículos salten de línea */
+    gap: 20px; /* Espacio entre los artículos */
+}
+
+/* Selector 3: Selector de Clase para los artículos */
+.articulo-flex {
+    flex: 1 1 calc(33.33% - 20px); /* Ocupa 1/3 del espacio en pantallas grandes */
+    background-color: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box; /* Asegura que padding y border no aumenten el ancho total */
+}
+
+/* Selector 7: Pseudoclase Estructural (Estilo especial al primer artículo) */
+.articulo-flex:first-child {
+    border-left: 5px solid #4caf50;
+}
+
+/* Selector 8 (Adicional): Pseudoclase Estructural (Estilo especial al segundo p dentro de aside) */
+aside p:nth-child(2) {
+    color: #1a237e;
+    font-weight: bold;
+}
+
+
+/* ------------------------------------ */
+/* MEDIA QUERY (Diseño Responsive) */
+/* ------------------------------------ */
+
+/* Estilos para pantallas pequeñas (móviles) */
+@media (max-width: 768px) {
+    .contenedor-principal {
+        flex-direction: column; /* Apilar la sección y el aside */
+    }
+
+    #productos {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+
+    aside {
+        margin-left: 0;
+    }
+    
+    /* Los artículos ocupan todo el ancho en móviles */
+    .articulo-flex {
+        flex: 1 1 100%; 
+    }
+}
+
+/* Selector 9: Selector Descendente (estilo al texto dentro del footer) */
+footer p {
+    font-size: 0.9em;
+    margin: 0;
+}
+
+/* Selector 1: Elemento HTML 'footer' */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+}
